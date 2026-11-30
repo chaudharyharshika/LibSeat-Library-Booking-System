@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LibSeat — Library Seat & Resource Booking</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="loginScreen" class="login-screen">
+    <form id="loginForm" class="login-card">
+      <div class="brand-mark login-mark">L</div>
+      <p class="eyebrow">CAMPUS LIBRARY</p>
+      <h1>Welcome to LibSeat</h1>
+      <p class="muted">Sign in with your student details to continue.</p>
+      <label for="loginType">Sign in as</label>
+      <select id="loginType"><option value="student">Student</option><option value="admin">Administrator</option></select>
+      <div id="studentLoginFields">
+        <label for="loginName">Student name</label><input id="loginName" maxlength="40" required placeholder="Enter your name">
+        <label for="loginId">Student ID</label><input id="loginId" maxlength="24" required placeholder="Enter your student ID">
+      </div>
+      <div id="adminLoginFields" class="hidden">
+        <label for="adminUsername">Admin username</label><input id="adminUsername" autocomplete="username" placeholder="Enter admin username">
+        <label for="adminPassword">Admin password</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Enter admin password">
+        <p class="tiny muted">Demo credentials: <b>libseatadmin</b> / <b>admin123</b></p>
+      </div>
+      <button class="btn primary full" type="submit">Continue <span>→</span></button>
+      <p class="tiny muted">Academic demonstration login. Student accounts are not verified against a real university system.</p>
+      <p id="loginMessage" class="message error" role="alert"></p>
+    </form>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">L</span><span>LibSeat<small>Campus Library</small></span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <button class="nav-link active" data-view="booking">Book a seat</button>
+      <button class="nav-link" data-view="resources">Resources</button>
+      <button class="nav-link" data-view="history">My bookings</button>
+      <button class="nav-link hidden" id="adminNav" data-view="admin">Admin</button>
+    </nav>
+    <div class="profile"><span class="avatar" id="avatar">S</span><span><b id="profileName">Student</b><small id="profileId">Student account</small></span><button id="logoutBtn" class="btn logout-btn">Sign out</button></div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div><p class="eyebrow">YOUR QUIET SPACE AWAITS</p><h1>Find your focus.</h1><p class="hero-copy">Choose a seat or library resource, reserve your time, and make room for better learning.</p></div>
+      <div class="hero-note"><span class="live-dot"></span><div><b id="heroAvailable">— seats available</b><small>Availability updates as you book</small></div></div>
+    </section>
+
+    <section class="stats">
+      <article class="stat-card"><span class="stat-icon green">⌂</span><div><small>Total seats</small><strong id="totalSeats">30</strong></div></article>
+      <article class="stat-card"><span class="stat-icon blue">✓</span><div><small>Available now</small><strong id="availableSeats">—</strong></div></article>
+      <article class="stat-card"><span class="stat-icon orange">◷</span><div><small>My active bookings</small><strong id="myActive">0</strong></div></article>
+    </section>
+
+    <section id="bookingView" class="view">
+      <div class="section-heading"><div><p class="eyebrow">RESERVATION</p><h2>Choose your seat</h2><p class="muted">Select a date and time slot before picking a seat.</p></div><div class="today-pill" id="todayLabel"></div></div>
+      <div class="booking-layout">
+        <div class="panel seat-panel">
+          <div class="seat-toolbar"><div><h3>Reading hall</h3><p class="muted small">30 seats in the main reading hall</p></div><div class="legend"><span><i class="dot available"></i>Available</span><span><i class="dot occupied"></i>Booked</span><span><i class="dot selected"></i>Selected</span><span><i class="dot unavailable"></i>Maintenance</span></div></div>
+          <div class="window-label">WINDOWS / NATURAL LIGHT</div>
+          <div class="seat-map" id="seatMap" aria-label="Library seat map"></div>
+          <div class="desk-front">FRONT DESK</div>
+          <p class="small muted map-hint">Seat availability is shown for your selected date and time slot.</p>
+        </div>
+        <aside class="panel booking-card">
+          <h3>Booking details</h3>
+          <label for="bookingDate">Date</label><input id="bookingDate" type="date" required>
+          <label for="timeSlot">Time slot</label><select id="timeSlot"><option value="09:00-11:00">9:00 AM – 11:00 AM</option><option value="11:00-13:00">11:00 AM – 1:00 PM</option><option value="14:00-16:00">2:00 PM – 4:00 PM</option><option value="16:00-18:00">4:00 PM – 6:00 PM</option></select>
+          <div class="selected-summary"><span>Selected seat</span><strong id="selectedSeatLabel">None selected</strong></div>
+          <button id="bookBtn" class="btn primary full" type="button">Confirm reservation <span>→</span></button>
+          <p class="tiny muted">Bookings are saved in this browser for this demonstration.</p>
+          <div id="bookingMessage" class="message" role="status"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="resourcesView" class="view hidden">
+      <div class="section-heading"><div><p class="eyebrow">LIBRARY FACILITIES</p><h2>Book a resource</h2><p class="muted">Check availability and reserve a library resource for a time slot.</p></div></div>
+      <div class="resource-layout">
+        <div class="panel"><h3>Available resources</h3><p class="muted small">Choose one resource to reserve.</p><div id="resourceList" class="resource-list"></div></div>
+        <aside class="panel booking-card resource-card"><h3>Resource booking</h3><label for="resourceSelect">Resource</label><select id="resourceSelect"></select><label for="resourceDate">Date</label><input id="resourceDate" type="date"><label for="resourceSlot">Time slot</label><select id="resourceSlot"><option value="09:00-11:00">9:00 AM – 11:00 AM</option><option value="11:00-13:00">11:00 AM – 1:00 PM</option><option value="14:00-16:00">2:00 PM – 4:00 PM</option><option value="16:00-18:00">4:00 PM – 6:00 PM</option></select><button id="resourceBookBtn" class="btn primary full">Reserve resource <span>→</span></button><div id="resourceMessage" class="message" role="status"></div></aside>
+      </div>
+    </section>
+
+    <section id="historyView" class="view hidden">
+      <div class="section-heading"><div><p class="eyebrow">YOUR ACTIVITY</p><h2>My bookings</h2><p class="muted">View or cancel your seat and resource reservations.</p></div></div>
+      <div class="panel"><h3>Seat bookings</h3><div id="historyList"></div></div>
+      <div class="panel"><h3>Resource bookings</h3><div id="resourceHistory"></div></div>
+      <div class="panel"><h3>Notifications</h3><div id="notificationList"></div></div>
+    </section>
+
+    <section id="adminView" class="view hidden">
+      <div class="section-heading"><div><p class="eyebrow">LIBRARY OPERATIONS</p><h2>Admin dashboard</h2><p class="muted">Demo controls for managing library seats and reservations.</p></div><button id="resetDemo" class="btn danger-outline">Reset demo data</button></div>
+      <div class="stats admin-stats"><article class="stat-card"><span class="stat-icon green">⌂</span><div><small>Total seats</small><strong>30</strong></div></article><article class="stat-card"><span class="stat-icon blue">✓</span><div><small>Active seat reservations</small><strong id="adminActive">0</strong></div></article><article class="stat-card"><span class="stat-icon orange">!</span><div><small>Unavailable seats</small><strong id="adminUnavailable">0</strong></div></article></div>
+      <div class="panel admin-panel"><div class="table-head"><div><h3>Seat availability controls</h3><p class="muted small">Toggle a seat for maintenance or other restrictions.</p></div></div><div id="adminSeats" class="admin-seat-grid"></div></div>
+      <div class="panel"><h3>All seat reservations</h3><div id="adminBookings"></div></div>
+      <div class="panel"><h3>Resource availability</h3><div id="adminResources"></div></div>
+      <p class="small muted admin-warning">For assessment/demo use only. Admin access uses demo credentials stored in front-end code; it is not production-grade security.</p>
+    </section>
+    <footer><span>LibSeat <span class="footer-dot">•</span> Library Seat & Resource Booking System</span><span>Built for Academic Tasks CA1</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

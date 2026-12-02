@@ -46,12 +46,19 @@ A production system would need a shared backend/database, real authentication an
 ### 2. Harshika Chaudhary
 - Registration Number: 12620380
 
+### 3. Mayank Raj Sharma
+- GitHub Username: 12620893
+
+### Contribution Arrangement
+All three team members contributed equally to the project.
+
 ### Shared Contributions
-- Website development and implementation
+- Website design, development and implementation
+- Frontend development using HTML, CSS and JavaScript
 - Testing and debugging
-- GitHub repository and deployment
+- GitHub repository management and deployment
 - Project documentation and presentation
-- Viva preparation
+- Project demonstration and viva preparation
 
 
 ## Deployment

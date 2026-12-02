@@ -47,7 +47,7 @@ A production system would need a shared backend/database, real authentication an
 - Registration Number: 12620380
 
 ### 3. Mayank Raj Sharma
-- GitHub Username: 12620893
+- Registration Number: 12620893
 
 ### Contribution Arrangement
 All three team members contributed equally to the project.
